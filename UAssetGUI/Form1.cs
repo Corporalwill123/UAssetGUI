@@ -44,7 +44,7 @@ namespace UAssetGUI
         public TableHandler tableEditor;
         public ByteViewer byteView1;
         public TextBox jsonView;
-
+        public TreeManager treeManager;
         private DiscordRpcClient _discordRpc = null;
 
         private void DisposeDiscordRpc()
@@ -879,6 +879,17 @@ namespace UAssetGUI
                 tableEditor = new TableHandler(dataGridView1, targetAsset, treeView1, jsonView);
                 tableEditor.ParentContainer = parentContainerForm;
 
+                if (treeManager == null || treeManager.IsDisposed) 
+                {
+                    treeManager = new TreeManager();
+                    treeManager.asset = targetAsset;
+                    treeManager.Show();
+                }
+                else
+                {
+                    treeManager.asset = targetAsset;
+                    treeManager.RefreshTrees();
+                }
                 saveToolStripMenuItem.Enabled = !IsReadOnly();
                 saveAsToolStripMenuItem.Enabled = true;
                 findToolStripMenuItem.Enabled = true;
